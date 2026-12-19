@@ -1,27 +1,20 @@
-# Business SQL Analysis — Small Relational Reporting Example
+# Order revenue and returns in SQL
 
-**Status:** Source files for a small illustrative SQL exercise are included. The sample records are fictitious; no production dataset or validated business performance results are claimed.
+Why do the product totals add up to $1,575 when completed orders earned $1,550? One customer returned a $25 wireless mouse. The product query counts every line item, while the completed-order query filters by order status.
 
-## What's included
+## Results from the sample data
 
-This repository contains:
-- [Table definitions](schema/create_tables.sql) for `customers`, `products`, `orders`, and `order_items`
-- [Sample insert statements](schema/data/insert_sample_data.sql) for a handful of fictitious customers, products, orders, and items
-- [Four business-reporting queries](schema/data/queries/business_questions.sql)
+The four [reporting queries](schema/data/queries/business_questions.sql) were tested in SQLite 3.50.4 with foreign keys enabled. The sample has three customers, three products, three orders and four line items.
 
-## Questions answered by the queries
+| Question | Result | Counting rule |
+| --- | --- | --- |
+| How much revenue came from completed orders? | $1,550 | Sum quantity times sale price for completed orders. |
+| What was the gross value by product? | Laptop $1,200, office chair $300, wireless mouse $75 | Include all line items, including the return. |
+| How many orders did each customer place? | One each | Count order IDs after a left join from customers. |
+| What percentage of orders were returned? | 33.33% | Divide one returned order by three orders. |
 
-1. Revenue from orders marked Completed
-2. Revenue aggregated by product
-3. Number of orders associated with each customer
-4. Percentage of orders marked Returned
+## Reproduce the results
 
-The queries demonstrate joins, filters, aggregation, conditional counting, and grouping on sample relational data. They are **not** a claim of production reporting or independently benchmarked database performance.
+In a new SQLite database, enable foreign keys with `PRAGMA foreign_keys = ON;`. Execute the [schema](schema/create_tables.sql), [sample inserts](schema/data/insert_sample_data.sql) and [queries](schema/data/queries/business_questions.sql) in that order.
 
-## How to inspect or run
-
-Review the three linked SQL files above. In a compatible SQL environment, create the tables first, load the sample inserts second, and run the reporting queries last. SQL engine version and execution results have **not been independently recorded here**, so no specific engine or tested setup is claimed.
-
-## Limits
-
-This is a small practice model: three customers, three products, three orders, and four order items. It is useful to discuss query structure, but not to claim real business trends, performance optimization, or enterprise-scale data modeling.
+The data is fictional. For a larger dataset, group by customer and product IDs alongside names so that two people or products with the same name stay separate.
